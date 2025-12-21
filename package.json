@@ -18,11 +18,13 @@
     "node": ">=18.0.0"
   },
   "scripts": {
+    "browser": "node browser.js",
     "start": "node scrape.js",
     "test": "bun test",
     "test:watch": "bun test --watch",
     "scrape": "node scrape.js",
-    "scrape:pdf": "node scrape.js --pdf"
+    "scrape:pdf": "node scrape.js --pdf",
+    "debug": "node debug.js"
   },
   "keywords": [
     "aliexpress",

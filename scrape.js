@@ -15,14 +15,24 @@ async function scrapeProduct(urlOrId) {
   console.log(`\n${'='.repeat(60)}\nExtraindo ${productId}...\n`);
 
   try {
+    // Check if persistent browser is available
+    const browserURL = process.env.BROWSER_URL || process.env.BROWSER_PORT
+      ? `http://localhost:${process.env.BROWSER_PORT || 9222}`
+      : undefined;
+
+    if (browserURL) {
+      console.log(`🔗 Connecting to persistent browser at ${browserURL}`);
+    }
+
     const data = await scrape(productId, {
       reviewsCount: config.reviewsCount,
       filterReviewsBy: config.filterReviewsBy,
-      puppeteerOptions: {
-        browserURL: process.env.BROWSER_URL || undefined, // Connect to existing browser if provided
-        headless: false, // Keep browser visible for CAPTCHA solving
-        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH
-      }
+      puppeteerOptions: browserURL
+        ? { browserURL } // Connect to persistent browser
+        : { // Launch new browser
+            headless: false,
+            executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+          }
     });
 
     const filename = `product_${productId}.json`;

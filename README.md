@@ -25,16 +25,28 @@ npm install
 
 ## Quick Start
 
-### 1. Set up Chrome Remote Debugging (Bypass CAPTCHA)
+### 1. Launch Persistent Browser (Recommended)
+
+The scraper needs a browser session to bypass CAPTCHA. Use the built-in browser launcher:
 
 ```bash
-# Terminal 1: Start Chrome with remote debugging
+# Terminal 1: Launch persistent browser
+bun run browser
+# or: node browser.js
+```
+
+This will:
+- Open Chrome with debugging enabled
+- Navigate to AliExpress homepage
+- Prompt you to solve CAPTCHA once
+- Keep browser session alive for multiple scrapes
+
+**Alternative**: Manual Chrome launch
+```bash
 /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome \\
   --remote-debugging-port=9222 \\
   --user-data-dir=/tmp/chrome-debug
 ```
-
-Navigate to any AliExpress product and solve the CAPTCHA if prompted.
 
 ### 2. Configure Products
 
@@ -55,12 +67,17 @@ export default {
 ### 3. Run Scraper
 
 ```bash
-# Terminal 2: Scrape products
-BROWSER_URL=http://localhost:9222 bun start
+# Terminal 2: Scrape products (auto-detects persistent browser)
+node scrape.js
+
+# OR explicitly set browser URL
+BROWSER_URL=http://localhost:9222 node scrape.js
 
 # Scrape AND generate PDF
-BROWSER_URL=http://localhost:9222 bun start --pdf
+node scrape.js --pdf
 ```
+
+The scraper automatically detects if a persistent browser is running on port 9222.
 
 ## Usage
 
