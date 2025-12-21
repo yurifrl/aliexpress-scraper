@@ -1,0 +1,43 @@
+{
+  "name": "aliexpress-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DOM-based AliExpress product scraper with PDF export support",
+  "main": "index.js",
+  "author": "Yuri Faria Lima",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yurifrl/aliexpress-scraper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yurifrl/aliexpress-scraper/issues"
+  },
+  "homepage": "https://github.com/yurifrl/aliexpress-scraper#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node scrape.js",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "scrape": "node scrape.js",
+    "scrape:pdf": "node scrape.js --pdf"
+  },
+  "keywords": [
+    "aliexpress",
+    "scraper",
+    "puppeteer",
+    "dom-extraction",
+    "product-data",
+    "pdf",
+    "catalog",
+    "ecommerce",
+    "web-scraping"
+  ],
+  "dependencies": {
+    "pdfkit": "^0.17.2",
+    "puppeteer": "^21.5.2",
+    "sharp": "^0.34.5"
+  }
+}
